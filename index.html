@@ -4,270 +4,197 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Riloaz — Сложное детство</title>
+    <link rel="icon" type="image/jpeg" href="cover.jpg">
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
         body {
             min-height: 100vh;
-            background: linear-gradient(150deg, #1e3a68 0%, #112344 55%, #091326 100%);
+            background: linear-gradient(155deg, #1b3664 0%, #0f2040 50%, #081224 100%);
             color: #f8fafc;
             display: flex;
             justify-content: center;
-            padding: 48px 16px;
+            padding: 40px 16px 60px;
             position: relative;
             overflow-x: hidden;
         }
-        .bg-shape {
+        .ambient-cover {
             position: fixed;
-            border-radius: 50%;
-            filter: blur(110px);
+            inset: -60px;
+            background: url('cover.jpg') center/cover no-repeat;
+            filter: blur(85px) brightness(0.45);
+            opacity: 0.45;
             z-index: 0;
             pointer-events: none;
         }
-        .shape-1 {
-            width: 480px;
-            height: 480px;
-            background: rgba(86, 142, 224, 0.26);
-            top: -120px;
-            left: -100px;
-        }
-        .shape-2 {
-            width: 520px;
-            height: 520px;
-            background: rgba(48, 98, 178, 0.24);
-            bottom: -140px;
-            right: -100px;
+        .bg-tint {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 20% 15%, rgba(65, 118, 198, 0.28), rgba(8, 18, 36, 0.85) 75%);
+            z-index: 0;
+            pointer-events: none;
         }
         .container {
-            max-width: 680px;
+            max-width: 720px;
             width: 100%;
             position: relative;
             z-index: 1;
         }
-        .album-header {
+        .album-hero {
             display: flex;
             align-items: center;
             gap: 24px;
             margin-bottom: 24px;
             padding: 28px;
-            background: rgba(255, 255, 255, 0.065);
-            backdrop-filter: blur(26px);
-            -webkit-backdrop-filter: blur(26px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-top: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-top: 1px solid rgba(255, 255, 255, 0.32);
             border-radius: 26px;
-            box-shadow: 0 20px 45px rgba(5, 12, 26, 0.4);
+            box-shadow: 0 20px 45px rgba(4, 10, 24, 0.45);
         }
-        .album-cover {
-            width: 112px;
-            height: 112px;
+        .cover-wrap {
+            width: 144px;
+            height: 144px;
             border-radius: 18px;
-            background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04));
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            overflow: hidden;
             flex-shrink: 0;
-            box-shadow: 0 10px 25px rgba(5, 12, 26, 0.35);
-            color: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 12px 30px rgba(4, 10, 24, 0.5);
         }
-        .album-info {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
+        .cover-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
+        .album-meta { display: flex; flex-direction: column; gap: 8px; }
+        .badge-row { display: flex; gap: 8px; }
         .badge {
-            display: inline-block;
-            width: fit-content;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             color: #e2e8f0;
             font-size: 11px;
             font-weight: 600;
             text-transform: uppercase;
             padding: 4px 12px;
             border-radius: 999px;
-            letter-spacing: 1px;
+            letter-spacing: 0.9px;
         }
-        h1 {
-            font-size: 32px;
-            font-weight: 700;
-            letter-spacing: -0.4px;
-            color: #ffffff;
-        }
-        .artist {
-            color: #cbd5e1;
-            font-size: 16px;
-        }
+        h1 { font-size: 34px; font-weight: 700; color: #ffffff; }
+        .artist { color: #cbd5e1; font-size: 17px; font-weight: 500; }
+        .album-stats { font-size: 13px; color: #94a3b8; }
         .track-card {
-            background: rgba(255, 255, 255, 0.055);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-top: 1px solid rgba(255, 255, 255, 0.24);
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-top: 1px solid rgba(255, 255, 255, 0.26);
             border-radius: 22px;
-            padding: 22px;
+            padding: 20px 22px;
             margin-bottom: 18px;
-            box-shadow: 0 14px 32px rgba(5, 12, 26, 0.32);
+            box-shadow: 0 14px 34px rgba(4, 10, 24, 0.35);
             transition: transform 0.2s ease, background 0.2s ease;
         }
-        .track-card:hover {
-            transform: translateY(-2px);
-            background: rgba(255, 255, 255, 0.075);
+        .track-card:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.08); }
+        .track-card.playing { background: rgba(255, 255, 255, 0.095); border-color: rgba(255, 255, 255, 0.32); }
+        .track-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; }
+        .track-title-group { display: flex; align-items: center; gap: 12px; }
+        .track-num {
+            width: 28px; height: 28px; border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.14);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 600; color: #cbd5e1; flex-shrink: 0;
         }
-        .track-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 18px;
-            gap: 12px;
+        .track-title { font-size: 18px; font-weight: 600; color: #ffffff; }
+        .track-feat { color: #94a3b8; font-weight: 400; font-size: 15px; }
+        .track-actions { display: flex; align-items: center; gap: 8px; }
+        .action-btn {
+            background: rgba(255, 255, 255, 0.1); color: #f1f5f9;
+            border: 1px solid rgba(255, 255, 255, 0.16); padding: 8px 14px;
+            border-radius: 11px; font-size: 13px; font-weight: 500; cursor: pointer;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
         }
-        .track-title {
-            font-size: 18px;
-            font-weight: 600;
-            color: #ffffff;
-        }
-        .track-feat {
-            color: #94a3b8;
-            font-weight: 400;
-            font-size: 15px;
-        }
-        /* Кастомный стеклянный плеер */
+        .action-btn:hover { background: rgba(255, 255, 255, 0.19); }
+        .dl-btn { padding: 8px 11px; }
         .custom-player {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            background: rgba(10, 20, 40, 0.38);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 12px 16px;
-            border-radius: 16px;
+            display: flex; align-items: center; gap: 14px;
+            background: rgba(8, 17, 34, 0.42); border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 16px; border-radius: 16px;
         }
         .play-btn {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.16);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: all 0.2s ease;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; flex-shrink: 0; transition: all 0.2s ease;
         }
-        .play-btn:hover {
-            background: rgba(255, 255, 255, 0.26);
-            transform: scale(1.04);
-        }
-        .progress-wrap {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .progress-bar {
-            width: 100%;
-            height: 6px;
-            background: rgba(255, 255, 255, 0.14);
-            border-radius: 999px;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: rgba(255, 255, 255, 0.85);
-            border-radius: 999px;
-            transition: width 0.1s linear;
-        }
-        .time-row {
-            display: flex;
-            justify-content: space-between;
-            font-size: 12px;
-            color: #94a3b8;
-            font-variant-numeric: tabular-nums;
-        }
-        .lyrics-btn {
-            background: rgba(255, 255, 255, 0.1);
-            color: #f1f5f9;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 500;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: background 0.2s ease;
-        }
-        .lyrics-btn:hover {
-            background: rgba(255, 255, 255, 0.18);
-        }
+        .play-btn:hover { background: rgba(255, 255, 255, 0.28); transform: scale(1.04); }
+        .progress-wrap { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+        .progress-bar { width: 100%; height: 7px; background: rgba(255, 255, 255, 0.14); border-radius: 999px; cursor: pointer; position: relative; }
+        .progress-fill { height: 100%; width: 0%; background: rgba(255, 255, 255, 0.9); border-radius: 999px; }
+        .time-row { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; }
+        .vol-wrap { display: flex; align-items: center; gap: 6px; color: #cbd5e1; }
+        .vol-slider { width: 64px; height: 4px; -webkit-appearance: none; background: rgba(255, 255, 255, 0.2); border-radius: 999px; outline: none; cursor: pointer; }
+        .vol-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #ffffff; cursor: pointer; }
         .lyrics-box {
-            display: none;
-            margin-top: 16px;
-            padding: 18px;
-            background: rgba(9, 18, 36, 0.45);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            white-space: pre-line;
-            line-height: 1.65;
-            color: #e2e8f0;
-            font-size: 15px;
+            display: none; margin-top: 16px; padding: 18px;
+            background: rgba(8, 17, 34, 0.48); border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 16px; white-space: pre-line; line-height: 1.65; color: #e2e8f0; font-size: 15px;
         }
-        .lyrics-box.open {
-            display: block;
-        }
-        @media (max-width: 520px) {
-            .album-header {
-                flex-direction: column;
-                text-align: center;
-            }
-            .album-info {
-                align-items: center;
-            }
-            .track-top {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .lyrics-btn {
-                width: 100%;
-                text-align: center;
-            }
+        .lyrics-box.open { display: block; }
+        @media (max-width: 560px) {
+            .album-hero { flex-direction: column; text-align: center; }
+            .album-meta, .badge-row { align-items: center; justify-content: center; }
+            .track-top { flex-direction: column; align-items: flex-start; }
+            .track-actions { width: 100%; }
+            .lyrics-btn { flex: 1; justify-content: center; }
+            .vol-wrap { display: none; }
         }
     </style>
 </head>
 <body>
 
-<div class="bg-shape shape-1"></div>
-<div class="bg-shape shape-2"></div>
+<div class="ambient-cover"></div>
+<div class="bg-tint"></div>
 
 <div class="container">
-    <div class="album-header">
-        <div class="album-cover">
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 18V5l12-2v13"></path>
-                <circle cx="6" cy="18" r="3"></circle>
-                <circle cx="18" cy="16" r="3"></circle>
-            </svg>
+    <div class="album-hero">
+        <div class="cover-wrap">
+            <img src="cover.jpg" alt="Сложное детство">
         </div>
-        <div class="album-info">
-            <div class="badge">Альбом • 2026</div>
+        <div class="album-meta">
+            <div class="badge-row">
+                <span class="badge">Альбом</span>
+                <span class="badge">2026</span>
+            </div>
             <h1>Сложное детство</h1>
             <div class="artist">Riloaz</div>
+            <div class="album-stats">2 трека • Включая фиты с oooy9203</div>
         </div>
     </div>
 
     <!-- ТРЕК 1 -->
-    <div class="track-card" data-player="1">
+    <div class="track-card">
         <div class="track-top">
-            <div class="track-title">1. Рваный туз <span class="track-feat">(feat. oooy9203)</span></div>
-            <button class="lyrics-btn" onclick="toggleLyrics('lyrics1', this)">Показать текст</button>
+            <div class="track-title-group">
+                <div class="track-num">1</div>
+                <div class="track-title">Рваный туз <span class="track-feat">(feat. oooy9203)</span></div>
+            </div>
+            <div class="track-actions">
+                <button class="action-btn lyrics-btn" onclick="toggleLyrics('lyrics1', this)">Текст</button>
+                <a class="action-btn dl-btn" href="Рваный туз (feat. oooy9203).mp3" download title="Скачать MP3">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                </a>
+            </div>
         </div>
 
         <div class="custom-player">
@@ -288,6 +215,13 @@
                     <span class="time-current">0:00</span>
                     <span class="time-duration">0:00</span>
                 </div>
+            </div>
+            <div class="vol-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                <input class="vol-slider" type="range" min="0" max="1" step="0.02" value="1" aria-label="Громкость">
             </div>
         </div>
         <audio preload="metadata" src="Рваный туз (feat. oooy9203).mp3"></audio>
@@ -326,12 +260,23 @@
 01:28
 Туз, несу свой груз, рваный туз, рваный туз, я рву до края, и в этом вкус.</div>
     </div>
-
     <!-- ТРЕК 2 -->
-    <div class="track-card" data-player="2">
+    <div class="track-card">
         <div class="track-top">
-            <div class="track-title">2. Ровные Пацанчики <span class="track-feat">(feat. oooy9203)</span></div>
-            <button class="lyrics-btn" onclick="toggleLyrics('lyrics2', this)">Показать текст</button>
+            <div class="track-title-group">
+                <div class="track-num">2</div>
+                <div class="track-title">Ровные Пацанчики <span class="track-feat">(feat. oooy9203)</span></div>
+            </div>
+            <div class="track-actions">
+                <button class="action-btn lyrics-btn" onclick="toggleLyrics('lyrics2', this)">Текст</button>
+                <a class="action-btn dl-btn" href="Ровные Пацанчики (feat. oooy9203).mp3" download title="Скачать MP3">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                </a>
+            </div>
         </div>
 
         <div class="custom-player">
@@ -352,6 +297,13 @@
                     <span class="time-current">0:00</span>
                     <span class="time-duration">0:00</span>
                 </div>
+            </div>
+            <div class="vol-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                <input class="vol-slider" type="range" min="0" max="1" step="0.02" value="1" aria-label="Громкость">
             </div>
         </div>
         <audio preload="metadata" src="Ровные Пацанчики (feat. oooy9203).mp3"></audio>
@@ -402,7 +354,7 @@
     function toggleLyrics(id, btn) {
         const box = document.getElementById(id);
         box.classList.toggle('open');
-        btn.textContent = box.classList.contains('open') ? 'Скрыть текст' : 'Показать текст';
+        btn.textContent = box.classList.contains('open') ? 'Скрыть' : 'Текст';
     }
 
     function formatTime(sec) {
@@ -422,6 +374,7 @@
         const progressFill = card.querySelector('.progress-fill');
         const timeCurrent = card.querySelector('.time-current');
         const timeDuration = card.querySelector('.time-duration');
+        const volSlider = card.querySelector('.vol-slider');
 
         audio.addEventListener('loadedmetadata', () => {
             timeDuration.textContent = formatTime(audio.duration);
@@ -433,15 +386,18 @@
                     const otherAudio = other.querySelector('audio');
                     if (otherAudio !== audio) {
                         otherAudio.pause();
+                        other.classList.remove('playing');
                         other.querySelector('.icon-play').style.display = 'block';
                         other.querySelector('.icon-pause').style.display = 'none';
                     }
                 });
                 audio.play();
+                card.classList.add('playing');
                 iconPlay.style.display = 'none';
                 iconPause.style.display = 'block';
             } else {
                 audio.pause();
+                card.classList.remove('playing');
                 iconPlay.style.display = 'block';
                 iconPause.style.display = 'none';
             }
@@ -454,6 +410,7 @@
         });
 
         audio.addEventListener('ended', () => {
+            card.classList.remove('playing');
             iconPlay.style.display = 'block';
             iconPause.style.display = 'none';
             progressFill.style.width = '0%';
@@ -462,11 +419,12 @@
 
         progressBar.addEventListener('click', (e) => {
             const rect = progressBar.getBoundingClientRect();
-            const clickX = e.clientX - rect.left;
-            const ratio = Math.max(0, Math.min(1, clickX / rect.width));
-            if (!isNaN(audio.duration)) {
-                audio.currentTime = ratio * audio.duration;
-            }
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            if (!isNaN(audio.duration)) audio.currentTime = ratio * audio.duration;
+        });
+
+        volSlider.addEventListener('input', (e) => {
+            audio.volume = e.target.value;
         });
     });
 </script>
