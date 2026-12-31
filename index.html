@@ -1,1 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riloaz — Сложное детство</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #1b3358 0%, #10213e 50%, #0b162b 100%);
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            padding: 48px 16px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .bg-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .glow-1 {
+            width: 450px;
+            height: 450px;
+            background: rgba(71, 123, 199, 0.28);
+            top: -120px;
+            left: -100px;
+        }
+        .glow-2 {
+            width: 500px;
+            height: 500px;
+            background: rgba(45, 90, 160, 0.25);
+            bottom: -140px;
+            right: -100px;
+        }
+        .container {
+            max-width: 680px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding: 36px 24px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-top: 1px solid rgba(255, 255, 255, 0.26);
+            border-radius: 24px;
+            box-shadow: 0 18px 40px rgba(6, 14, 30, 0.35);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #e2e8f0;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 999px;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+        h1 {
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -0.4px;
+            color: #ffffff;
+        }
+        .artist {
+            color: #cbd5e1;
+            font-size: 16px;
+        }
+        .track-card {
+            background: rgba(255, 255, 255, 0.055);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 20px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 12px 30px rgba(6, 14, 30, 0.3);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .track-card:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.075);
+        }
+        .track-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            gap: 12px;
+        }
+        .track-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        .track-feat {
+            color: #94a3b8;
+            font-weight: 400;
+            font-size: 15px;
+        }
+        audio {
+            width: 100%;
+            height: 40px;
+            border-radius: 10px;
+            outline: none;
+            opacity: 0.92;
+        }
+        .lyrics-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #f1f5f9;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s ease;
+        }
+        .lyrics-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+        .lyrics-box {
+            display: none;
+            margin-top: 18px;
+            padding: 18px;
+            background: rgba(10, 21, 42, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            white-space: pre-line;
+            line-height: 1.65;
+            color: #e2e8f0;
+            font-size: 15px;
+        }
+        .lyrics-box.open {
+            display: block;
+        }
+        @media (max-width: 480px) {
+            .track-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .lyrics-btn {
+                width: 100%;
+                text-align: center;
+            }
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
 
+<div class="bg-glow glow-1"></div>
+<div class="bg-glow glow-2"></div>
+
+<div class="container">
+    <div class="header">
+        <div class="badge">Альбом • 2026</div>
+        <h1>Сложное детство</h1>
+        <div class="artist">Riloaz</div>
+    </div>
+
+    <!-- ТРЕК 1 -->
+    <div class="track-card">
+        <div class="track-top">
+            <div class="track-title">1. Рваный туз <span class="track-feat">(feat. oooy9203)</span></div>
+            <button class="lyrics-btn" onclick="toggleLyrics('lyrics1', this)">Показать текст</button>
+        </div>
+        <audio controls preload="metadata">
+            <source src="Рваный туз (feat. oooy9203).mp3" type="audio/mpeg">
+            Твой браузер не поддерживает аудио.
+        </audio>
+        <div id="lyrics1" class="lyrics-box">Спикер 1
+00:00
+Эй, эй, эй, эй! Я вхожу без стука, рваный туз в рукаве, злая штука. Кто ты такой? Да-да, я не для вида. Слышу ваш базар, и мне с него сыпет. Я рваный пацанчик, мне мало причины. Если я здесь, значит, рвутся пружины. Грязные оскалы, шаги по биту. Ты скажешь хоть слово — я сразу влету. Сосал? Да нет, я держу удар, мой район на нервах, мой взгляд — пожар.
+00:23
+Эй, подойди, если хватит стыда, сейчас будет громко, держись до конца.
+
+Спикер 2
+00:28
+Рваный туз, несу свой груз, рваный туз, рваный туз, я жму.
+
+Спикер 1
+00:33
+До края, и в этом вкус.
+
+Спикер 2
+00:35
+Ты строишь из себя, но на деле пустой. Я режу тишину одной прямой.
+
+Спикер 1
+00:41
+Базаришь про финиш, но сам на нуле, а я на районе, как след на стекле. Холодный прикус и зубы в металл. Я видел, как страх тебе голос ломал. Смеюсь тебе в лоб, когда ты наизлом. Мой смех — это нож по чужим понтам. Сосал? Да нет, я держу удар, мой район на нервах, мой взгляд Пожары подойди, если хватит стыда, сейчас будет громко, держись до конца! Эй, эй, рваный.
+
+Спикер 2
+01:00
+Туз, несу свой груз, рваный туз, рваный туз, я жму такая, и в этом вкус, рваный туз, несу свой груз, рваный туз, рваный туз, я жму такая, и в этом вкус.
+
+Спикер 1
+01:13
+Я не про сказки, я про жок. Каждый мой вечер — отдельный урок. Если ты рядом, то слышишь одно: я рваный, но острый, как битое дно. Рваный.
+
+Спикер 2
+01:28
+Туз, несу свой груз, рваный туз, рваный туз, я рву до края, и в этом вкус.</div>
+    </div>
+
+    <!-- ТРЕК 2 -->
+    <div class="track-card">
+        <div class="track-top">
+            <div class="track-title">2. Ровные Пацанчики <span class="track-feat">(feat. oooy9203)</span></div>
+            <button class="lyrics-btn" onclick="toggleLyrics('lyrics2', this)">Показать текст</button>
+        </div>
+        <audio controls preload="metadata">
+            <source src="Ровные Пацанчики (feat. oooy9203).mp3" type="audio/mpeg">
+            Твой браузер не поддерживает аудио.
+        </audio>
+        <div id="lyrics2" class="lyrics-box">Шарф на ебале, палёный Адидас,
+Вышли толпой поорать за припас!
+Футбольные воины, блядь, на районе,
+Грозные только у мамы в айфоне!
+Вся ваша банда — тридцать доходяг,
+Пиздите за клуб, но ссыте в штанах!
+Хули ты лезешь с тупым ебалом?
+Вчера обосрался перед вокзалом!
+Клялся в подъезде: «За брата умру»,
+А сам на съёбках уже поутру!
+
+РОВНЫЙ ПАЦАНЧИК — ПУСТОЕ ЕБАЛО!
+Слово «пацан» уже всех заебало!
+
+ХУЙ ЗА ХУЙ И РОТ В РОТ — ВОТ И ВСЯ ВАША ЧЕСТЬ,
+КАК ТОЛЬКО ЗАМЕС — ВЫ СЪЕБАЛИСЬ, БЛЯДЬ, ВЕСЬ!
+
+Насмотрелся «Айдá» и решил, что ты зверь,
+Но мама зовёт — закрывается дверь!
+
+Поясни за футболку, поясни за прикид,
+У тебя от пиваса уже печень горит!
+Стенка на стенку — ты первый в кусты,
+Сдулись понты, и обоссаны псы!
+В паблике тигр, в реале — очко,
+Ваш «братский союз» рассыпался легко!
+Грязные кроссы, дешёвый понт,
+Весь ваш район — это цирк и ремонт!
+
+РОВНЫЙ ПАЦАНЧИК — ПУСТОЕ ЕБАЛО!
+Слово «пацан» уже всех заебало!
+
+ХУЙ ЗА ХУЙ И РОТ В РОТ — ВОТ И ВСЯ ВАША ЧЕСТЬ,
+КАК ТОЛЬКО ЗАМЕС — ВЫ СЪЕБАЛИСЬ, БЛЯДЬ, ВЕСЬ!
+
+Сектор пустой, шарф в грязной луже,
+Никому нахуй ваш движ не нужен!
+Брат за брата — пока не пиздят,
+Пацанчики сдулись и тихо скулят!</div>
+    </div>
+</div>
+
+<script>
+    function toggleLyrics(id, btn) {
+        const box = document.getElementById(id);
+        box.classList.toggle('open');
+        btn.textContent = box.classList.contains('open') ? 'Скрыть текст' : 'Показать текст';
+    }
+
+    const audios = document.querySelectorAll('audio');
+    audios.forEach(audio => {
+        audio.addEventListener('play', () => {
+            audios.forEach(other => {
+                if (other !== audio) other.pause();
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
