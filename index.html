@@ -13,7 +13,7 @@
         }
         body {
             min-height: 100vh;
-            background: linear-gradient(145deg, #1b3358 0%, #10213e 50%, #0b162b 100%);
+            background: linear-gradient(150deg, #1e3a68 0%, #112344 55%, #091326 100%);
             color: #f8fafc;
             display: flex;
             justify-content: center;
@@ -21,24 +21,24 @@
             position: relative;
             overflow-x: hidden;
         }
-        .bg-glow {
+        .bg-shape {
             position: fixed;
             border-radius: 50%;
             filter: blur(110px);
             z-index: 0;
             pointer-events: none;
         }
-        .glow-1 {
-            width: 450px;
-            height: 450px;
-            background: rgba(71, 123, 199, 0.28);
+        .shape-1 {
+            width: 480px;
+            height: 480px;
+            background: rgba(86, 142, 224, 0.26);
             top: -120px;
             left: -100px;
         }
-        .glow-2 {
-            width: 500px;
-            height: 500px;
-            background: rgba(45, 90, 160, 0.25);
+        .shape-2 {
+            width: 520px;
+            height: 520px;
+            background: rgba(48, 98, 178, 0.24);
             bottom: -140px;
             right: -100px;
         }
@@ -48,35 +48,54 @@
             position: relative;
             z-index: 1;
         }
-        .header {
-            text-align: center;
+        .album-header {
+            display: flex;
+            align-items: center;
+            gap: 24px;
             margin-bottom: 24px;
-            padding: 36px 24px;
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
+            padding: 28px;
+            background: rgba(255, 255, 255, 0.065);
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
             border: 1px solid rgba(255, 255, 255, 0.14);
-            border-top: 1px solid rgba(255, 255, 255, 0.26);
-            border-radius: 24px;
-            box-shadow: 0 18px 40px rgba(6, 14, 30, 0.35);
+            border-top: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 26px;
+            box-shadow: 0 20px 45px rgba(5, 12, 26, 0.4);
+        }
+        .album-cover {
+            width: 112px;
+            height: 112px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04));
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 10px 25px rgba(5, 12, 26, 0.35);
+            color: rgba(255, 255, 255, 0.85);
+        }
+        .album-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
         }
         .badge {
             display: inline-block;
+            width: fit-content;
             background: rgba(255, 255, 255, 0.12);
             border: 1px solid rgba(255, 255, 255, 0.18);
             color: #e2e8f0;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 600;
             text-transform: uppercase;
-            padding: 5px 14px;
+            padding: 4px 12px;
             border-radius: 999px;
             letter-spacing: 1px;
-            margin-bottom: 14px;
         }
         h1 {
-            font-size: 34px;
+            font-size: 32px;
             font-weight: 700;
-            margin-bottom: 6px;
             letter-spacing: -0.4px;
             color: #ffffff;
         }
@@ -86,14 +105,14 @@
         }
         .track-card {
             background: rgba(255, 255, 255, 0.055);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             border: 1px solid rgba(255, 255, 255, 0.12);
-            border-top: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 22px;
             padding: 22px;
             margin-bottom: 18px;
-            box-shadow: 0 12px 30px rgba(6, 14, 30, 0.3);
+            box-shadow: 0 14px 32px rgba(5, 12, 26, 0.32);
             transition: transform 0.2s ease, background 0.2s ease;
         }
         .track-card:hover {
@@ -104,7 +123,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
             gap: 12px;
         }
         .track-title {
@@ -117,18 +136,68 @@
             font-weight: 400;
             font-size: 15px;
         }
-        audio {
+        /* Кастомный стеклянный плеер */
+        .custom-player {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(10, 20, 40, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 16px;
+            border-radius: 16px;
+        }
+        .play-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+        .play-btn:hover {
+            background: rgba(255, 255, 255, 0.26);
+            transform: scale(1.04);
+        }
+        .progress-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .progress-bar {
             width: 100%;
-            height: 40px;
-            border-radius: 10px;
-            outline: none;
-            opacity: 0.92;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 999px;
+            transition: width 0.1s linear;
+        }
+        .time-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #94a3b8;
+            font-variant-numeric: tabular-nums;
         }
         .lyrics-btn {
             background: rgba(255, 255, 255, 0.1);
             color: #f1f5f9;
             border: 1px solid rgba(255, 255, 255, 0.16);
-            padding: 8px 16px;
+            padding: 8px 14px;
             border-radius: 10px;
             font-size: 13px;
             font-weight: 500;
@@ -141,9 +210,9 @@
         }
         .lyrics-box {
             display: none;
-            margin-top: 18px;
+            margin-top: 16px;
             padding: 18px;
-            background: rgba(10, 21, 42, 0.45);
+            background: rgba(9, 18, 36, 0.45);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 14px;
             white-space: pre-line;
@@ -154,7 +223,14 @@
         .lyrics-box.open {
             display: block;
         }
-        @media (max-width: 480px) {
+        @media (max-width: 520px) {
+            .album-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .album-info {
+                align-items: center;
+            }
             .track-top {
                 flex-direction: column;
                 align-items: flex-start;
@@ -163,34 +239,59 @@
                 width: 100%;
                 text-align: center;
             }
-            h1 {
-                font-size: 28px;
-            }
         }
     </style>
 </head>
 <body>
 
-<div class="bg-glow glow-1"></div>
-<div class="bg-glow glow-2"></div>
+<div class="bg-shape shape-1"></div>
+<div class="bg-shape shape-2"></div>
 
 <div class="container">
-    <div class="header">
-        <div class="badge">Альбом • 2026</div>
-        <h1>Сложное детство</h1>
-        <div class="artist">Riloaz</div>
+    <div class="album-header">
+        <div class="album-cover">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+        </div>
+        <div class="album-info">
+            <div class="badge">Альбом • 2026</div>
+            <h1>Сложное детство</h1>
+            <div class="artist">Riloaz</div>
+        </div>
     </div>
 
     <!-- ТРЕК 1 -->
-    <div class="track-card">
+    <div class="track-card" data-player="1">
         <div class="track-top">
             <div class="track-title">1. Рваный туз <span class="track-feat">(feat. oooy9203)</span></div>
             <button class="lyrics-btn" onclick="toggleLyrics('lyrics1', this)">Показать текст</button>
         </div>
-        <audio controls preload="metadata">
-            <source src="Рваный туз (feat. oooy9203).mp3" type="audio/mpeg">
-            Твой браузер не поддерживает аудио.
-        </audio>
+
+        <div class="custom-player">
+            <button class="play-btn" aria-label="Воспроизвести">
+                <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+                <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                    <rect x="6" y="4" width="4" height="16"></rect>
+                    <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+            </button>
+            <div class="progress-wrap">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <div class="time-row">
+                    <span class="time-current">0:00</span>
+                    <span class="time-duration">0:00</span>
+                </div>
+            </div>
+        </div>
+        <audio preload="metadata" src="Рваный туз (feat. oooy9203).mp3"></audio>
+
         <div id="lyrics1" class="lyrics-box">Спикер 1
 00:00
 Эй, эй, эй, эй! Я вхожу без стука, рваный туз в рукаве, злая штука. Кто ты такой? Да-да, я не для вида. Слышу ваш базар, и мне с него сыпет. Я рваный пацанчик, мне мало причины. Если я здесь, значит, рвутся пружины. Грязные оскалы, шаги по биту. Ты скажешь хоть слово — я сразу влету. Сосал? Да нет, я держу удар, мой район на нервах, мой взгляд — пожар.
@@ -227,15 +328,34 @@
     </div>
 
     <!-- ТРЕК 2 -->
-    <div class="track-card">
+    <div class="track-card" data-player="2">
         <div class="track-top">
             <div class="track-title">2. Ровные Пацанчики <span class="track-feat">(feat. oooy9203)</span></div>
             <button class="lyrics-btn" onclick="toggleLyrics('lyrics2', this)">Показать текст</button>
         </div>
-        <audio controls preload="metadata">
-            <source src="Ровные Пацанчики (feat. oooy9203).mp3" type="audio/mpeg">
-            Твой браузер не поддерживает аудио.
-        </audio>
+
+        <div class="custom-player">
+            <button class="play-btn" aria-label="Воспроизвести">
+                <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+                <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                    <rect x="6" y="4" width="4" height="16"></rect>
+                    <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+            </button>
+            <div class="progress-wrap">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <div class="time-row">
+                    <span class="time-current">0:00</span>
+                    <span class="time-duration">0:00</span>
+                </div>
+            </div>
+        </div>
+        <audio preload="metadata" src="Ровные Пацанчики (feat. oooy9203).mp3"></audio>
+
         <div id="lyrics2" class="lyrics-box">Шарф на ебале, палёный Адидас,
 Вышли толпой поорать за припас!
 Футбольные воины, блядь, на районе,
@@ -285,12 +405,68 @@
         btn.textContent = box.classList.contains('open') ? 'Скрыть текст' : 'Показать текст';
     }
 
-    const audios = document.querySelectorAll('audio');
-    audios.forEach(audio => {
-        audio.addEventListener('play', () => {
-            audios.forEach(other => {
-                if (other !== audio) other.pause();
-            });
+    function formatTime(sec) {
+        if (isNaN(sec)) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    const cards = document.querySelectorAll('.track-card');
+    cards.forEach(card => {
+        const audio = card.querySelector('audio');
+        const playBtn = card.querySelector('.play-btn');
+        const iconPlay = card.querySelector('.icon-play');
+        const iconPause = card.querySelector('.icon-pause');
+        const progressBar = card.querySelector('.progress-bar');
+        const progressFill = card.querySelector('.progress-fill');
+        const timeCurrent = card.querySelector('.time-current');
+        const timeDuration = card.querySelector('.time-duration');
+
+        audio.addEventListener('loadedmetadata', () => {
+            timeDuration.textContent = formatTime(audio.duration);
+        });
+
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                cards.forEach(other => {
+                    const otherAudio = other.querySelector('audio');
+                    if (otherAudio !== audio) {
+                        otherAudio.pause();
+                        other.querySelector('.icon-play').style.display = 'block';
+                        other.querySelector('.icon-pause').style.display = 'none';
+                    }
+                });
+                audio.play();
+                iconPlay.style.display = 'none';
+                iconPause.style.display = 'block';
+            } else {
+                audio.pause();
+                iconPlay.style.display = 'block';
+                iconPause.style.display = 'none';
+            }
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            const percent = (audio.currentTime / audio.duration) * 100 || 0;
+            progressFill.style.width = percent + '%';
+            timeCurrent.textContent = formatTime(audio.currentTime);
+        });
+
+        audio.addEventListener('ended', () => {
+            iconPlay.style.display = 'block';
+            iconPause.style.display = 'none';
+            progressFill.style.width = '0%';
+            timeCurrent.textContent = '0:00';
+        });
+
+        progressBar.addEventListener('click', (e) => {
+            const rect = progressBar.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const ratio = Math.max(0, Math.min(1, clickX / rect.width));
+            if (!isNaN(audio.duration)) {
+                audio.currentTime = ratio * audio.duration;
+            }
         });
     });
 </script>
